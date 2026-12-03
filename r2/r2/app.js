@@ -19,7 +19,7 @@ bi.appendChild(el('div','foot','الرقم المظلّل بالذهبي = حز�
 function lnk(p,t,h){var a=el('a',null,t);a.href='#'+h;p.appendChild(a)}
 /* info */
 var bf=sheet('info','بيانات الدفتر','البيانات');
-[['name','الاسم:'],['date','تاريخ بداية الحفظ:']].forEach(function(f){bf.appendChild(el('div','lbl',f[1]));var i=el('input','ruled');i.type='text';i.value=S[f[0]]||'';i.oninput=function(){S[f[0]]=i.value;save()};bf.appendChild(i)});foot(bf);
+[['name','الاسم:'],['date','تاريخ بداية الحفظ:']].forEach(function(f){bf.appendChild(el('div','lbl',f[1]));var i=el('input','ruled');i.type=f[0]=='date'?'date':'text';i.value=S[f[0]]||'';i.oninput=function(){S[f[0]]=i.value;save()};bf.appendChild(i)});foot(bf);
 /* heart */
 var bh=sheet('heart','خريطة السور','الخريطة');
 var hw=el('div','hw'),him=el('img',null);him.src=IMG.heart;him.alt='';hw.appendChild(him);bh.appendChild(hw);
