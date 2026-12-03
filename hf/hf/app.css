@@ -41,3 +41,6 @@ textarea.lines{display:block;width:100%;border:0;outline:0;resize:none;backgroun
 .btn.danger.arm{background:var(--deep);color:#fff}
 nav{position:fixed;bottom:0;left:0;right:0;background:rgba(253,248,244,.97);border-top:2px solid var(--gold);display:flex;gap:6px;overflow-x:auto;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:20}
 nav a{flex:0 0 auto;padding:6px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--gold);color:var(--deep);font-size:13px;text-decoration:none;white-space:nowrap}
+
+input[type=date],input[type=number]{font-family:inherit;min-height:34px}
+.sr .f input{min-height:30px;font-size:14px}
