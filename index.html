@@ -1,0 +1,126 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>دفتر حفظ وتثبيت الأحزاب - Mariam studio</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#efe9df;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#4a2a22}
+#bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;justify-content:center;padding:8px;background:#3f5a3a;color:#fff}
+#bar button{border:0;border-radius:10px;background:#fff;color:#3f5a3a;font-size:17px;padding:8px 14px;font-weight:700}
+#bar span{min-width:70px;text-align:center;font-size:16px}
+#wrap{max-width:720px;margin:0 auto;padding-bottom:80px}
+#pg{position:relative;width:100%;background:#fdfcfa}
+#pg img{position:absolute;display:block;pointer-events:none}
+#pg .bg{left:0;top:0;width:100%;height:100%}
+.d{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(0);transition:transform .15s;pointer-events:none}
+.d.on{transform:translate(-50%,-50%) scale(1)}
+#tap{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:manipulation}
+.f{position:absolute;border:0;background:transparent;font:inherit;color:#3b2a1c;padding:0 4px;direction:rtl;outline:none;width:100%}
+.f:focus{background:rgba(255,248,225,.7)}
+textarea.f{resize:none;overflow:hidden;padding:0 6px}
+#idx{display:none;position:fixed;inset:0;z-index:30;background:#fdfcfa;overflow:auto;padding:12px}
+#idx h3{margin:14px 0 8px;color:#3f5a3a}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:620px;margin:auto}
+.g button{border:2px solid #b89a5a;border-radius:12px;background:#fff;font-size:18px;padding:10px 0;color:#4a2a22}
+.g button.d{background:#3f5a3a;color:#fff;border-color:#3f5a3a}
+.g button.p{background:#e9d9a8}
+#idx .x{position:sticky;top:0;float:left;border:0;background:#3f5a3a;color:#fff;border-radius:10px;padding:8px 14px;font-size:17px}
+</style></head><body>
+<div id="bar"><button id="nx">التالي ›</button><button id="ix">الفهرس</button><span id="lb"></span><button id="pv">‹ السابق</button></div>
+<div id="wrap"><div id="pg"></div></div>
+<div id="idx"><button class="x" id="cl">إغلاق</button><div style="max-width:620px;margin:auto;clear:both">
+<h3>الأحزاب</h3><div class="g" id="gh"></div><h3>صفحات الدفتر</h3><div class="g" id="go"></div></div></div>
+<script src="data.js"></script><script src="a0.js"></script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="a10.js"></script><script src="a11.js"></script><script src="a12.js"></script>
+<script>
+var N=79,S={};try{S=JSON.parse(localStorage.getItem(CFG.key)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch(e){}}
+var cur=parseInt(localStorage.getItem(CFG.key+'cur')||'1');
+var PGN=document.getElementById('pg'),PW=CFG.W,PH=CFG.H;PGN.style.aspectRatio=PW+'/'+PH;
+function pad(n){return n<10?'0'+n:''+n}
+function fld(x,y,w,h,key,ml,lh){
+  var e=document.createElement(ml?'textarea':'input');e.className='f';
+  e.style.cssText='left:'+(x/PW*100)+'%;top:'+(y/PH*100)+'%;width:'+(w/PW*100)+'%;height:'+(h/PH*100)+'%';
+  e.value=(S['f'+key]||'');e.dataset.k='f'+key;
+  function fs(){var pw=PGN.clientWidth;e.style.fontSize=(pw*(ml?0.034:0.031))+'px';if(ml)e.style.lineHeight=(pw*lh/PW)+'px'}
+  fs();window.addEventListener('resize',fs);
+  e.oninput=function(){S[e.dataset.k]=e.value;save()};
+  PGN.appendChild(e);return e}
+function line(x1,x2,y,key){fld(x1,y-30,x2-x1,28,key)}
+function tplOf(c){return CFG.tpl[CFG.tpl.length==1?0:(c%2==0?0:1)]}
+function hizb(){
+  var T=tplOf(cur),n=cur-3;
+  var bg=document.createElement('img');bg.className='bg';bg.src=IMG[T.img];PGN.appendChild(bg);
+  var t=document.createElement('img');t.src=IMG['t'+pad(n)];
+  t.style.cssText='left:'+(T.tb[0]*100)+'%;top:'+(T.tb[1]*100)+'%;width:'+(T.tb[2]*100)+'%;height:'+(T.tb[3]*100)+'%';PGN.appendChild(t);
+  var C=T.circles,h=S['h'+n]||[],dots=[];
+  var dia=T.dia*100;
+  C.forEach(function(c,i){var d=document.createElement('span');d.className='d'+(h.indexOf(i)>=0?' on':'');
+    d.style.cssText='left:'+(c[0]*100)+'%;top:'+(c[1]*100)+'%;width:'+dia+'%;aspect-ratio:1;background:rgb('+T.col.join(',')+')';PGN.appendChild(d);dots.push(d)});
+  var tap=document.createElement('div');tap.id='tap';PGN.appendChild(tap);
+  tap.onclick=function(e){var b=tap.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height*PH/PW;
+    var best=-1,bd=1e9;C.forEach(function(c,i){var dx=c[0]-x,dy=c[1]*PH/PW-y,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=i}});
+    if(best<0||Math.sqrt(bd)>T.reach)return;
+    var a=S['h'+n]||[],k=a.indexOf(best);if(k>=0)a.splice(k,1);else a.push(best);S['h'+n]=a;dots[best].classList.toggle('on');save()};
+  document.getElementById('lb').textContent='الحزب '+n+' / 60';
+}
+function heart(){
+  var im=new Image();im.onload=function(){
+    var W=im.naturalWidth,H=im.naturalHeight;
+    var src=document.createElement('canvas');src.width=W;src.height=H;var sx=src.getContext('2d');sx.drawImage(im,0,0);
+    var d=sx.getImageData(0,0,W,H).data;
+    var light=new Uint8Array(W*H);
+    for(var i=0;i<W*H;i++){var r=d[i*4],g=d[i*4+1],b=d[i*4+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);light[i]=(mn>CFG.heartMin&&mx-mn<CFG.heartSat)?1:0}
+    var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+    cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;mix-blend-mode:multiply;touch-action:manipulation';
+    PGN.appendChild(cv);var cx=cv.getContext('2d');var out=cx.createImageData(W,H);
+    function region(x,y){var s=y*W+x;if(!light[s]){var found=-1;
+        for(var R=1;R<=6&&found<0;R++)for(var dy=-R;dy<=R&&found<0;dy++)for(var dx=-R;dx<=R;dx++){var xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&light[yy*W+xx]){found=yy*W+xx;break}}
+        if(found<0)return null;s=found}
+      var seen=new Uint8Array(W*H),st=[s],px=[];seen[s]=1;
+      while(st.length){var p=st.pop();px.push(p);if(px.length>14000)return null;var X=p%W;
+        if(X>0&&light[p-1]&&!seen[p-1]){seen[p-1]=1;st.push(p-1)}
+        if(X<W-1&&light[p+1]&&!seen[p+1]){seen[p+1]=1;st.push(p+1)}
+        if(p>=W&&light[p-W]&&!seen[p-W]){seen[p-W]=1;st.push(p-W)}
+        if(p<W*H-W&&light[p+W]&&!seen[p+W]){seen[p+W]=1;st.push(p+W)}}
+      return px.length<60?null:px}
+    var COLS=[[240,120,150],[232,90,90],[245,170,90],[240,210,90],[120,190,120],[100,170,220],[170,130,210]];
+    var sel=0;var bar=document.createElement('div');bar.style.cssText='position:absolute;left:0;right:0;bottom:-13%;display:flex;justify-content:center;gap:3%;z-index:5';
+    COLS.forEach(function(c,i){var b=document.createElement('button');b.style.cssText='width:9%;aspect-ratio:1;border-radius:50%;border:3px solid '+(i==0?'#4a2a22':'#fff')+';background:rgb('+c.join(',')+');box-shadow:0 1px 4px #0005;padding:0';
+      b.onclick=function(e){e.stopPropagation();sel=i;[].forEach.call(bar.children,function(x,j){x.style.borderColor=j==i?'#4a2a22':'#fff'})};bar.appendChild(b)});PGN.appendChild(bar);
+    var keys=(S.heart||[]).map(function(k){return typeof k=='number'?[k,0]:k});S.heart=keys;
+    function paint(px,on,ci){var m=new Uint8Array(W*H);px.forEach(function(p){m[p]=1});
+      for(var pass=0;pass<3;pass++){var add=[];px.forEach(function(p){[p-1,p+1,p-W,p+W].forEach(function(q){if(q>=0&&q<W*H&&!m[q]&&(d[q*4]+d[q*4+1]+d[q*4+2])/3>CFG.heartDil){m[q]=1;add.push(q)}})});px=px.concat(add)}
+      px.forEach(function(p){var o=p*4;if(on){var cc=COLS[ci||0];out.data[o]=cc[0];out.data[o+1]=cc[1];out.data[o+2]=cc[2];out.data[o+3]=255}else{out.data[o+3]=0}});
+      cx.putImageData(out,0,0)}
+    keys.forEach(function(k){var r=region(k[0]%W,(k[0]-k[0]%W)/W);if(r)paint(r,true,k[1])});
+    cv.onclick=function(e){var b=cv.getBoundingClientRect();var x=Math.floor((e.clientX-b.left)/b.width*W),y=Math.floor((e.clientY-b.top)/b.height*H);
+      var r=region(x,y);if(!r)return;var key=r.reduce(function(a,b){return a<b?a:b}),k=S.heart,i=-1;k.forEach(function(e,j){if(e[0]==key)i=j});
+      if(i>=0&&k[i][1]==sel){k.splice(i,1);paint(r,false)}else{if(i>=0)k[i][1]=sel;else k.push([key,sel]);paint(r,true,sel)}
+      save()}
+  };im.src=IMG['p03']}
+function render(){
+  PGN.innerHTML='';localStorage.setItem(CFG.key+'cur',cur);
+  if(cur>=4&&cur<=63){hizb()}
+  else{
+    var bg=document.createElement('img');bg.className='bg';bg.src=IMG['p'+pad(cur)];PGN.appendChild(bg);
+    document.getElementById('lb').textContent=cur+' / '+N;
+    if(cur==3)heart();
+    if(cur==2)CFG.f2.forEach(function(l,i){line(l[0],l[1],l[2],'p2_'+i)});
+    if(cur>=64&&cur<=73)CFG.fw.forEach(function(l,i){line(l[0],l[1],l[2],'w'+cur+'_'+i)});
+    if(cur>=74&&cur<=78)fld(CFG.kh[0],CFG.kh[1],CFG.kh[2],CFG.kh[3],'k'+cur,true,CFG.kh[4]);
+  }
+  window.scrollTo(0,0)}
+function go(n){cur=Math.max(1,Math.min(N,n));render()}
+document.getElementById('nx').onclick=function(){go(cur+1)};
+document.getElementById('pv').onclick=function(){go(cur-1)};
+document.getElementById('ix').onclick=function(){buildIdx();document.getElementById('idx').style.display='block'};
+document.getElementById('cl').onclick=function(){document.getElementById('idx').style.display='none'};
+function buildIdx(){
+  var gh=document.getElementById('gh');gh.innerHTML='';
+  for(var i=1;i<=60;i++)(function(i){var n=(S['h'+i]||[]).length,tot=tplOf(i+3).circles.length,b=document.createElement('button');b.textContent=i;
+    b.className=n>=tot?'d':(n>0?'p':'');b.onclick=function(){go(i+3);document.getElementById('idx').style.display='none'};gh.appendChild(b)})(i);
+  var go_=document.getElementById('go');go_.innerHTML='';
+  [[1,'الغلاف'],[2,'بيانات الدفتر'],[3,'خريطة السور']].concat([64,65,66,67,68,69,70,71,72,73].map(function(p,i){return [p,'وقفات '+(i+1)]})).concat([74,75,76,77,78].map(function(p,i){return [p,'خواطر '+(i+1)]})).concat([[79,'الغلاف الخلفي']]).forEach(function(x){
+    var b=document.createElement('button');b.textContent=x[1];b.style.fontSize='15px';b.onclick=function(){go(x[0]);document.getElementById('idx').style.display='none'};go_.appendChild(b)});
+}
+render();
+</script></body></html>
