@@ -43,6 +43,57 @@ for(var j=1;j<=30;j++)(function(j){var b=sheet('juz'+j,'رحلتي مع كل ج�
 SUR.forEach(function(g,pi){var b=sheet('yr'+(pi+1),'الخطة السنوية',pi==0?'الخطة السنوية':null,pi==0?'الخطة السنوية (10 صفحات)':null);b.appendChild(el('div','sub','جدول السور'));
  g.forEach(function(s){var n=s[0],k='y'+n+'_',r=el('div','sr');var h=el('div','h','<span class="nm">'+n+' &nbsp;'+s[1]+'</span>');var cks=el('div','cks');var a=el('span','chip','تم الحفظ'),m=el('span','chip','تمت المراجعة');toggle(a,k+'h');toggle(m,k+'r');cks.appendChild(a);cks.appendChild(m);h.appendChild(cks);r.appendChild(h);
   var f=el('div','f');[['من آية','fa'],['إلى آية','ta'],['تاريخ البداية','ds'],['تاريخ الإتمام','de']].forEach(function(x){var w=el('div','','<label>'+x[0]+'</label>');w.appendChild(inp(k+x[1],'','',(x[1]=='fa'||x[1]=='ta')?'number':'date'));f.appendChild(w)});r.appendChild(f);b.appendChild(r)});foot(b)});
+/* أذكار الصباح */
+function list(b,t,items){var c=el('div','card','<span class="pill">'+t+'</span>');items.forEach(function(x){c.appendChild(el('div','dk','<i>♥</i><span>'+x+'</span>'))});b.appendChild(c)}
+b=sheet('adhm','أذكار الصباح','الأذكار','أذكار الصباح');
+list(b,'أذكار الاستيقاظ',['الحمدُ للّه الذي أحيانا بعد ما أماتَنا وإليه النشور.','لا إله إلا الله وحده لا شريك له، له الملك، وله الحمد، وهو على كل شَيء قدير.','اللهم إنّي أسألك خيرَ هذا اليوم فتحه، ونصْره، ونوره، وبركتَه، وهداه، وأعوذُ بك من شرِ ما فيه وشَرِ ما بعده.','اللهُم بِكَ أصبحنا وبِكَ أمسينا، وبِكَ نحيا وبِكَ نموت وإليك النشور.','رضيتُ بالله ربًّا، وبالإسلام دينًا، وبمحمد ﷺ نبيًّا.']);
+list(b,'أذكار عامة',['أَستغفِرُ اللّه العظيمَ وأتوب إليه. (100 مرة)','سبحان الله وبحمده. (100 مرة)','الحمدُ للّه. (100 مرة)','لا إله إلا الله وحده لا شريك له، له الملك، له الحمد، وهو على كل شَيْء قدير. (100 مرة)','سبحان اللّه العظيم. (100 مرة)','لا حول ولا قوة إلا باللّه. (100 مرة)']);
+list(b,'أذكار التحصين',['آيةُ الكرسي: «اللّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...» (مرة واحدة)','المعوذتانِ (الفلق والناس): «قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ وقُلْ أعوذُ بِرَبِّ النَّاسِ.» (ثلاث مرات)','اللهم إني أعوذُكَ بكلمات اللّه التامات من شرِ ما خلق. (ثلاث مرات)','اللهم إني أعوذُ بك من شَرِ نفسِي، ومن شر كلِّ دابة أنت آخذٌ بناصِيتها، صراطٍ مستقيم. (ثلاث مرات)']);
+list(b,'أذكار أخرى',['اللهم صَلّ وسلم على نبينا محمد.','اللهم اجعلني من التوابين، واجعلني من المتطهرين.','اللهم إني أسألك علماً نافعاً، ورزقًا طيبًا، وعملاً متقبلاً.','حَسبي اللّه لا إله إلا هو عليه توكلت وهو رب العرْش العظيم. (سبع مرات)','اللهم إني أسألك العفو والعافية في الدنيا والآخرة.']);
+c=el('div','card','<span class="pill">ملاحظات</span>');c.appendChild(ta('adhm_n',3));b.appendChild(c);b.appendChild(el('div','sub','اللهم اجعلنا من الذاكرين الشاكرين والمتوكلين عليك'));foot(b);
+/* أذكار المساء */
+b=sheet('adhe','أذكار المساء',null,'أذكار المساء');b.appendChild(el('div','sub','حصنٌ للمؤمن عند حلول الليل'));
+[['اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوُء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت','(سيد الاستغفار)'],['اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير',''],['أعوذ بكلمات الله التامات من شر ما خلق','(3 مرات)'],['بسم الله الذي لا يضر مع اسمه شيءٌ في الأرض ولا في السماء وهو السميع العليم','(3 مرات)'],['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً','(3 مرات)'],['حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم','(7 مرات)'],['آية الكرسي، والمعوذات','(3 مرات)'],['اللهم صل وسلم على نبينا محمد','(10 مرات)']].forEach(function(x,i){b.appendChild(el('div','ev e'+(i%3),'<b>'+(i+1)+'</b><div>'+x[0]+(x[1]?'<small>'+x[1]+'</small>':'')+'</div>'))});
+b.appendChild(el('div','banner','اجعل هذه الأذكار رفيقك كل مساء، ليطمئن قلبك، ويبارك لك في ليلتك.'));b.appendChild(el('div','sub','مع خالص الدعوات'));foot(b);
+/* جدول شهري */
+var PR=['الفجر','الظهر','العصر','المغرب','العشاء','السنن','الوتر'];
+[[1,16],[17,31]].forEach(function(r,pi){b=sheet('pray'+(pi+1),'جدول شهري',pi==0?'الصلاة':null,pi==0?'جدول شهري لمتابعة الصلاة':null);b.appendChild(el('div','sub','لمتابعة الصلاة'));
+ b.appendChild(el('div','lbl','الشهر :'));b.appendChild(inp('pr_m','ruled'));
+ var t=el('div','ptab');var h=el('div','pr ph','<span>اليوم</span>'+PR.map(function(p){return '<span>'+p+'</span>'}).join(''));t.appendChild(h);
+ for(var d=r[0];d<=r[1];d++){var row=el('div','pr','<span>'+d+'</span>');PR.forEach(function(p,q){var cb=el('span','cb');toggle(cb,'pr'+d+'_'+q);row.appendChild(cb)});t.appendChild(row)}
+ b.appendChild(t);var c=el('div','card','<span class="pill">ملاحظات</span>');c.appendChild(ta('pr_n'+pi,3));b.appendChild(c);b.appendChild(el('div','sub','اللهم اجعلنا من المحافظين على الصلاة في أوقاتها'));foot(b)});
+/* الإنجازات الشهرية */
+b=sheet('ach','صفحة الإنجازات الشهرية','الإنجازات','صفحة الإنجازات الشهرية');b.appendChild(el('div','sub','كل شهر خطوة نحو ختم كتاب الله'));b.appendChild(el('div','banner','قال تعالى: { وَإِنَّهُ لَحِفْظٌ عَلَى كِتَابٍ مُكْرَمٍ }'));
+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'].forEach(function(m,i){var c=el('div','card','<span class="pill">'+m+'</span>');[['ماحفظته:','a'],['المراجعة:','b'],['أبرز آية أثرت في:','c'],['ملاحظات:','d']].forEach(function(x){c.appendChild(el('div','lbl',x[0]));c.appendChild(inp('ac'+i+x[1]))});b.appendChild(c)});
+c=el('div','card','<span class="pill">إنجازاتي لهذا العام</span>');[['أجزاء تم حفظها:','ay0','number'],['مراجعة كاملة',null],['عدد الختمات:','ay2','number'],['أبرز إنجاز أشعر بالفخر به:','ay3','text']].forEach(function(x,i){var g=el('div','goal','<span class="box"></span><span>'+x[0]+'</span>');toggle(g,'ayc'+i);c.appendChild(g);if(x[1])c.appendChild(inp(x[1],'ruled','',x[2]))});b.appendChild(c);
+c=el('div','card','<span class="pill">أكثر سورة أثرت فيّ هذا العام</span>');c.appendChild(ta('ay4',2));b.appendChild(c);
+c=el('div','card','<span class="pill">تاريخ ختم القرآن</span>');c.appendChild(inp('ay5','ruled','','date'));b.appendChild(c);
+b.appendChild(el('div','card','<span class="pill">دعاء أستودعه الله دائما</span><div class="hint">اللهم اجعل القرآن ربيع قلبي ونور صدري وجلاء حزني وذهاب همي</div>'));foot(b);
+/* الخطة الشهرية */
+for(var m=1;m<=12;m++)(function(m){var b=sheet('mp'+m,'خطة الشهر ومراجعته',m==1?'الخطة الشهرية':null,m==1?'خطة الشهر ومراجعته (12 صفحة)':null);b.appendChild(el('div','sub','لحفظ القرآن الكريم'));b.appendChild(el('div','lbl','الشهر :'));b.appendChild(inp('mp'+m+'_m'));
+ [['هدف الحفظ','a'],['هدف المراجعة','b'],['ما تحقق','c'],['ملاحظات','d']].forEach(function(x){var c=el('div','card','<span class="pill">'+x[0]+'</span>');c.appendChild(ta('mp'+m+x[1],3));b.appendChild(c)});foot(b)})(m);
+/* سجل الأخطاء */
+b=sheet('err','سجل الأخطاء والمتشابهات','الأخطاء','سجل الأخطاء والمتشابهات');b.appendChild(el('div','sub','لحفظ القرآن الكريم'));b.appendChild(el('div','banner','آيات تحتاج مراجعة'));
+for(var e=1;e<=12;e++)(function(e){var k='er'+e+'_',c=el('div','card','<span class="pill">'+e+'</span>');var ch=el('span','chip','تمت المراجعة');ch.style.float='left';toggle(ch,k+'ok');c.appendChild(ch);
+ [['الآية أو الموضع','a'],['الخطأ أو الآية المتشابهة','b'],['الصواب أو الفرق بينهما','c']].forEach(function(x){c.appendChild(el('div','lbl',x[0]));c.appendChild(inp(k+x[1]))});c.appendChild(el('div','lbl','التاريخ'));c.appendChild(inp(k+'d','ruled','','date'));b.appendChild(c)})(e);
+c=el('div','card','<span class="pill">ملاحظات</span>');c.appendChild(ta('err_n',3));b.appendChild(c);foot(b);
+/* متابعة المراجعة */
+b=sheet('rev','صفحة متابعة المراجعة','المراجعة','صفحة متابعة المراجعة');b.appendChild(el('div','sub','{ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا }'));b.appendChild(el('div','banner','الاستمرار في المراجعة .. سر الحفظ المتقن'));
+for(var e=1;e<=11;e++)(function(e){var k='rv'+e+'_',c=el('div','card','<span class="pill">'+e+'</span>');c.appendChild(el('div','lbl','المقطع المحفوظ (السورة / من - إلى)'));c.appendChild(inp(k+'a'));
+ var r=el('div','row2');[['تاريخ الحفظ','b','date'],['عدد الآيات','c','number']].forEach(function(x){var w=el('div');w.appendChild(el('div','lbl',x[0]));w.appendChild(inp(k+x[1],'ruled','',x[2]));r.appendChild(w)});c.appendChild(r);
+ c.appendChild(el('div','lbl','تاريخ المراجعة'));var cs=el('div','cks');['اليوم','الأسبوع','3 أشهر','6 أشهر'].forEach(function(t,q){var ch=el('span','chip',t);toggle(ch,k+'r'+q);cs.appendChild(ch)});c.appendChild(cs);c.appendChild(el('div','lbl','ملاحظات'));c.appendChild(inp(k+'n'));b.appendChild(c)})(e);
+c=el('div','card','<span class="pill">إنجازاتي في المراجعة</span>');c.appendChild(el('div','lbl','عدد المقاطع المحفوظة:'));c.appendChild(inp('rv_t1','ruled','','number'));c.appendChild(el('div','lbl','عدد المقاطع التي تمت مراجعتها:'));c.appendChild(inp('rv_t2','ruled','','number'));c.appendChild(el('div','lbl','نسبة الالتزام بالمراجعة: %'));var se=el('select','ruled');for(var v=-1;v<=10;v++){var op=el('option',null,v<0?'—':(v*10));op.value=v<0?'':v*10;se.appendChild(op)}se.value=S.rv_t3||'';se.onchange=function(){S.rv_t3=se.value;save()};c.appendChild(se);b.appendChild(c);
+c=el('div','card','<span class="pill">ملاحظات عامة</span>');c.appendChild(ta('rv_n',3));b.appendChild(c);
+b.appendChild(el('div','card','<span class="pill">مفتاح المتابعة</span><div class="hint">✓ تمت المراجعة</div><div class="hint">○ لم تتم بعد</div><div class="hint">☆ تحتاج لمراجعة إضافية</div>'));b.appendChild(el('div','sub','المراجعة اليوم .. حفظ يدوم عمرًا'));foot(b);
+/* إنجاز الختمة */
+b=sheet('khatm','إنجاز الختمة','الختمة','إنجاز الختمة');b.appendChild(el('div','sub','لحفظ القرآن الكريم'));b.appendChild(el('div','banner','ختمة بإذن الله'));
+field(b,'الاسم','kh0');b.appendChild(el('div','lbl','تاريخ بداية الرحلة'));b.appendChild(inp('kh1','ruled','','date'));b.appendChild(el('div','lbl','تاريخ الختم'));b.appendChild(inp('kh2','ruled','','date'));field(b,'أكثر سورة أثرت في','kh3');
+c=el('div','card','<span class="pill">دعاء أود أن أقوله عند الختم</span>');c.appendChild(ta('kh4',3));b.appendChild(c);b.appendChild(el('div','sub','اللهم اجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذهاب همي'));
+c=el('div','card','<span class="pill">ملاحظات</span>');c.appendChild(ta('kh5',3));b.appendChild(c);foot(b);
+var bk=el('img','cover');bk.src=IMG.back;bk.alt='';bk.id='backc';app.appendChild(bk);
+/* ترتيب الصفحات */
+(function(){var ord=['niyyah','goals','adhm','adhe','pray1','pray2','board','ach'],i;for(i=1;i<=12;i++)ord.push('mp'+i);for(i=1;i<=10;i++)ord.push('yr'+i);for(i=1;i<=31;i++)ord.push('day'+i);ord.push('err','rev');for(i=1;i<=30;i++)ord.push('juz'+i);ord.push('khatm');
+ ord.forEach(function(id){app.appendChild(document.getElementById(id))});app.appendChild(bk);var pos={};ord.forEach(function(id,n){pos[id]=n});pos.top=-1;pos.idx=-0.5;var f=function(a,b){return pos[a[0]]-pos[b[0]]};NAV.sort(f);IDX.sort(f)})();
 /* index */
 IDX.forEach(function(x){var a=el('a',null,x[1]);a.href='#'+x[0];gi.appendChild(a)});
 var tl=el('div','nav2');var rb=el('button','btn danger','إعادة تعيين كل الدفتر'),tt;rb.onclick=function(){if(rb.classList.contains('arm')){S={};localStorage.removeItem(KEY);location.reload();return}rb.classList.add('arm');rb.textContent='اضغطي مرة أخرى للتأكيد';tt=setTimeout(function(){rb.classList.remove('arm');rb.textContent='إعادة تعيين كل الدفتر'},3500)};tl.appendChild(rb);app.appendChild(tl);
